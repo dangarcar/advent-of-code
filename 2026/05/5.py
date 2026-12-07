@@ -38,16 +38,16 @@ def applyKey(key, n):
 
 
 keys = [parseKey(s) for s in input().split(" ")]
-visited = set()
+visited = {0}
 stack = [0]
 
 while len(stack):
     u = stack.pop()
-    visited.add(u)
 
     for k in keys:
         v = applyKey(k, u)
         if v < 10000 and not v in visited:
+            visited.add(v)
             stack.append(v)
 
 print(sum(e for e in visited))
